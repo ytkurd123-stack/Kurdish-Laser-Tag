@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#081321">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-orientations" content="landscape">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Kurdish Laser Wars</title>
+<style>
+:root{--bg:#07111e;--panel:#101f32;--line:#263c56;--cyan:#78e8ff;--muted:#a9bdd2;--red:#ff4566}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#f5f8ff;font-family:system-ui,-apple-system,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 50% -20%,#1c4565 0,transparent 55%),var(--bg)}
+button,select{font:inherit}button{cursor:pointer}
+#app{max-width:760px;margin:auto;min-height:100dvh;padding:18px 16px 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:52px;height:52px;border-radius:15px;object-fit:cover;border:1px solid #4d7898;box-shadow:0 8px 24px #0005}
+.brandname{font-size:15px;font-weight:950;letter-spacing:.3px}.tag{font-size:10px;color:var(--muted);letter-spacing:1.4px}
+.lang{background:#12243a;color:#fff;border:1px solid var(--line);padding:9px 10px;border-radius:11px;max-width:145px;font-size:12px}
+.hero{padding:22px 20px 20px;border:1px solid #31516c;border-radius:23px;background:linear-gradient(135deg,#163b59dd,#101d31ee 65%);box-shadow:0 16px 38px #0004;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #8ceeff25;border-radius:50%;right:-70px;top:-85px;box-shadow:0 0 0 20px #8ceeff09,0 0 0 42px #8ceeff07}
+.flag{font-size:21px;letter-spacing:3px}.hero h1{font-size:clamp(27px,7vw,42px);line-height:1.02;margin:13px 0 8px;font-weight:1000;letter-spacing:-1px}.hero p{margin:0;color:#c4d7e8;font-size:13px;line-height:1.5;max-width:440px}
+.primary{width:100%;border:0;border-radius:14px;padding:15px 18px;background:linear-gradient(90deg,#83edff,#58cfe9);color:#061421;font-weight:950;box-shadow:0 8px 22px #4bd8f333}
+.hero .primary{margin-top:19px;max-width:260px}
+.sectiontitle{font-size:13px;color:#d8e8f7;font-weight:850;letter-spacing:1.2px;margin:25px 2px 11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{min-height:112px;text-align:left;padding:15px;border-radius:17px;background:linear-gradient(145deg,#14283e,#0e1b2b);border:1px solid var(--line);color:#fff}
+.tile:active{transform:scale(.985)}.tile .ico{font-size:23px}.tile strong{display:block;font-size:14px;margin-top:8px}.tile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.status{display:flex;align-items:center;gap:8px;color:#9eb4ca;font-size:11px;margin-top:19px}.dot{width:7px;height:7px;background:#58dfa0;border-radius:50%;box-shadow:0 0 10px #58dfa0}
+footer{margin-top:24px;text-align:center;color:#71869d;font-size:10px;letter-spacing:.6px}
+.screen{display:none}.screen.active{display:block}
+.back{border:1px solid var(--line);background:#12243a;color:#eaf5ff;border-radius:12px;padding:9px 13px;margin-bottom:18px}
+.panel{background:#101f32;border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}
+.panel h2{margin:0 0 7px;font-size:20px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.settingrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #263c56}.settingrow:last-child{border:0}.settingrow label{font-size:13px;font-weight:700}
+#cameraView{position:fixed;inset:0;z-index:5;background:#03070c;display:none}
+#cameraView.active{display:block}#camera{position:absolute;width:100%;height:100%;object-fit:cover}
+.camshade{position:absolute;inset:0;background:linear-gradient(#0008,transparent 25%,transparent 70%,#0009)}
+.camtop,.cambottom{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:15px;gap:12px}
+.camtop{top:0}.cambottom{bottom:0;height:100%;pointer-events:none}.cambottom>*{pointer-events:auto}.camlabel{background:#071321d9;border:1px solid #ffffff38;padding:10px 12px;border-radius:13px;font-size:12px;font-weight:800}
+#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;background:url('crosshair.png') center/contain no-repeat;pointer-events:none}
+#virtualTarget{position:absolute;left:72%;top:39%;transform:translate(-50%,-50%);width:75px;height:75px;border:3px solid #ff5977;border-radius:50%;box-shadow:0 0 20px #ff3155;background:#ff315522;pointer-events:none}
+#fire,#targetSpawn{position:absolute;bottom:4%;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;overflow:hidden;isolation:isolate;font-weight:1000;line-height:1.05;text-align:center}
+#fire{right:8%;border:3px solid #cbd3dc;background:#65717e;color:#fff;font-size:17px}
+#targetSpawn{left:8%;border:3px solid #cbd3dc;background:#65717e;color:#fff;font-size:11px;padding:5px}
+#fire::before,#targetSpawn::before{content:"";position:absolute;inset:0;background-position:center;background-repeat:no-repeat;background-size:72%;opacity:.6;z-index:-1}
+#fire::before{background-image:url('bullet.svg')}
+#targetSpawn::before{background-image:url('target.svg')}
+#camMessage{position:absolute;left:4%;bottom:calc(4% + 94px);max-width:42%;font-size:11px}
+#exitGame{position:absolute;right:2%;bottom:4%;width:42px;height:42px;display:grid;place-items:center;padding:0}
+#score{font-size:20px;color:var(--cyan)}
+[dir=rtl] .tile{text-align:right}[dir=rtl] .hero{text-align:right}
+@media(min-width:600px){#app{padding:28px 28px}.grid{gap:14px}.tile{min-height:125px;padding:19px}}
+@media (orientation:landscape) and (min-width:700px){#app{max-width:1200px;padding:18px 30px}header{margin-bottom:16px}.brand .logo{width:58px;height:58px}.brandname{font-size:18px}.hero{grid-column:1;grid-row:1 / span 4;min-height:300px;display:flex;flex-direction:column;justify-content:center;padding:30px}.hero h1{font-size:clamp(34px,4vw,54px)}.hero p{font-size:15px}.hero .primary{margin-top:22px}.sectiontitle{grid-column:2;margin:4px 2px 10px}.grid{grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-height:116px}.status{grid-column:2;margin-top:12px}footer{grid-column:2;margin-top:8px}#home{display:none}#home.active{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;column-gap:22px;align-items:stretch}}
+@media (orientation:landscape) and (max-height:520px){#app{padding-top:10px}header{margin-bottom:9px}.hero{min-height:240px;padding:18px}.hero h1{font-size:32px}.tile{min-height:88px;padding:11px}.tile .ico{font-size:19px}.tile strong{margin-top:4px}footer{font-size:9px}}
+
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="brand"><img class="logo" src="icon-192.png" alt="Kurdish Laser Tag icon"><div><div class="brandname">KURDISH LASER WARS</div><div class="tag">AR LASER GAME</div></div></div>
+<select class="lang" id="lang" aria-label="Language"><option value="ckb">کوردیی ناوەندی</option><option value="kmr">کوردی بادینی</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></header>
+<section id="home" class="screen active">
+<div class="hero"><div class="flag">🔴 ⚪ 🟢 ☀️</div><h1 id="welcome">READY FOR<br>LASER WARS?</h1><p id="tagline">Enter the arena. Aim, fire and earn points. This is an early game app prototype.</p><button class="primary" id="playNow">▶ &nbsp; PLAY PRACTICE</button></div>
+<div class="sectiontitle" id="gamesTitle">GAME</div>
+<div class="grid">
+<button class="tile" id="practice"><span class="ico">🎯</span><strong id="practiceTitle">Camera Practice</strong><small id="practiceDesc">Aim and shoot virtual targets</small></button>
+<button class="tile" id="multiplayer"><span class="ico">👥</span><strong id="multiTitle">Multiplayer</strong><small id="multiDesc">Play with friends — coming soon</small></button>
+<button class="tile" id="profile"><span class="ico">🏆</span><strong id="profileTitle">Profile & Ranks</strong><small id="profileDesc">Your progress and score</small></button>
+<button class="tile" id="settings"><span class="ico">⚙️</span><strong id="settingsTitle">Settings</strong><small id="settingsDesc">Language and game options</small></button>
+</div>
+<div class="status"><span class="dot"></span><span id="statusText">Prototype running locally • Multiplayer not connected</span></div>
+<footer>ORIGINAL FAN-INSPIRED CONCEPT • VERSION 0.1</footer>
+</section>
+<section id="info" class="screen"><button class="back" data-home>← <span id="backText">Back</span></button><div class="panel"><h2 id="infoTitle"></h2><p class="muted" id="infoBody"></p></div></section>
+<section id="settingsPage" class="screen"><button class="back" data-home>← <span id="backText2">Back</span></button><div class="panel"><h2 id="settingsHeading">Settings</h2><div class="settingrow"><label id="languageSetting">Language</label><select class="lang" id="lang2"><option value="ckb">کوردیی ناوەندی</option><option value="kmr">کوردی بادینی</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></div><div class="settingrow"><label id="cameraSetting">Camera</label><span class="muted" id="cameraValue">Ask when playing</span></div><div class="settingrow"><label id="soundSetting">Sound</label><span class="muted" id="soundValue">Coming soon</span></div></div></section>
+<section id="profilePage" class="screen"><button class="back" data-home>← <span id="backText3">Back</span></button><div class="panel"><h2 id="profileHeading">Player profile</h2><p class="muted" id="playerLabel">Guest player</p><div class="settingrow"><label id="rankLabel">Rank</label><strong>🟢 Rookie</strong></div><div class="settingrow"><label id="totalScoreLabel">Practice score</label><strong id="savedScore">0</strong></div><p class="muted" id="profileNote">Your profile is stored on this device in this prototype.</p></div></section>
+</div>
+<div id="cameraView"><video id="camera" autoplay playsinline muted></video><div class="camshade"></div><div class="camtop"><div class="camlabel">🇹🇯 KURDISH LASER WARS</div><div class="camlabel"><span id="scoreLabel">SCORE </span><b id="score">0</b></div></div><div id="cross"></div><div id="virtualTarget"></div><div class="cambottom"><div class="camlabel" id="camMessage">Line up the crosshair and press FIRE.</div><button id="targetSpawn" type="button">TARGET<br>SPAWN</button><button id="fire" type="button">FIRE</button><button class="camlabel" id="exitGame">✕</button></div></div>
+<script>
+const T={
+'en-US':{dir:'ltr',welcome:'READY FOR<br>LASER WARS?',tagline:'Enter the arena. Aim, fire and earn points. This is an early game app prototype.',play:'▶ &nbsp; PLAY PRACTICE',game:'GAME',practice:'Camera Practice',practiceD:'Aim and shoot virtual targets',multi:'Multiplayer',multiD:'Play with friends — coming soon',profile:'Profile & Ranks',profileD:'Your progress and score',settings:'Settings',settingsD:'Language and game options',status:'Prototype running locally • Multiplayer not connected',back:'Back',multiBody:'Online multiplayer is not connected yet. This section is planned for a later version.',multiTitle:'Multiplayer — coming soon',profileTitle:'Player profile',profileNote:'Your profile is stored on this device in this prototype.',language:'Language',camera:'Camera',cameraV:'Ask when playing',sound:'Sound',soundV:'Coming soon',rank:'Rank',total:'Practice score',cam:'Line up the crosshair with the target, then press FIRE.',fire:'FIRE',miss:'Miss! Move the crosshair onto the target.',hit:'Hit! +10 points.',cameraErr:'Camera needs permission and a secure HTTPS page. Open the hosted app over HTTPS.'},
+'en-GB':{dir:'ltr',welcome:'READY FOR<br>LASER WARS?',tagline:'Enter the arena. Aim, fire and earn points. This is an early game app prototype.',play:'▶ &nbsp; PLAY PRACTICE',game:'GAME',practice:'Camera Practice',practiceD:'Aim and shoot virtual targets',multi:'Multiplayer',multiD:'Play with friends — coming soon',profile:'Profile & Ranks',profileD:'Your progress and score',settings:'Settings',settingsD:'Language and game options',status:'Prototype running locally • Multiplayer not connected',back:'Back',multiBody:'Online multiplayer is not connected yet. This section is planned for a later version.',multiTitle:'Multiplayer — coming soon',profileTitle:'Player profile',profileNote:'Your profile is stored on this device in this prototype.',language:'Language',camera:'Camera',cameraV:'Ask when playing',sound:'Sound',soundV:'Coming soon',rank:'Rank',total:'Practice score',cam:'Line up the crosshair with the target, then press FIRE.',fire:'FIRE',miss:'Miss! Move the crosshair onto the target.',hit:'Hit! +10 points.',cameraErr:'Camera needs permission and a secure HTTPS page. Open the hosted app over HTTPS.'},
+ckb:{dir:'rtl',welcome:'ئامادەیت بۆ<br>شەڕی لەیزەر؟',tagline:'بچۆ ناو یارییەکە. نیشانە بگرە، تەقە بکە و خاڵ کۆبکەرەوە. ئەمە وەشانی سەرەتایی ئەپەکەیە.',play:'▶ &nbsp; ڕاهێنان دەستپێبکە',game:'یاری',practice:'ڕاهێنانی کامێرا',practiceD:'نیشانە بگرە و تەقە لە ئامانجی خەیاڵی بکە',multi:'یاری بە کۆمەڵ',multiD:'لەگەڵ هاوڕێکانت — بەم زووانە',profile:'پرۆفایل و پلەکان',profileD:'پێشکەوتن و خاڵەکانت',settings:'ڕێکخستنەکان',settingsD:'زمان و هەڵبژاردەکانی یاری',status:'وەشانی تاقیکردنەوە • یاری بە کۆمەڵ چالاک نییە',back:'گەڕانەوە',multiBody:'یاری ئۆنلاین بە کۆمەڵ هێشتا چالاک نییە. لە وەشانی داهاتوودا زیاد دەکرێت.',multiTitle:'یاری بە کۆمەڵ — بەم زووانە',profileTitle:'پرۆفایلی یاریزان',profileNote:'لە ئەم وەشانەدا پرۆفایلەکەت لەم ئامێرەدا پاشەکەوت دەکرێت.',language:'زمان',camera:'کامێرا',cameraV:'کاتی یاریکردن داوای مۆڵەت دەکرێت',sound:'دەنگ',soundV:'بەم زووانە',rank:'پلە',total:'خاڵی ڕاهێنان',cam:'نیشانەکە لەسەر ئامانجەکە دابنێ، پاشان تەقە بکە.',fire:'تەقە',miss:'هەڵە! نیشانەکە بەرەو ئامانجەکە بجوڵێنە.',hit:'لێدان! +١٠ خاڵ.',cameraErr:'کامێرا مۆڵەت و پەڕەی HTTPS پێویست دەکات.'},
+kmr:{dir:'rtl',welcome:'JI BO<br>ŞERÊN LAZERÊ AMADE YÎ?',tagline:'Bikeve qada lîstikê. Nîşan bigire, teq bike û xalên xwe zêde bike. Ev guhertoya destpêkê ya sepanê ye.',play:'▶ RAHÊNANÊ DEST PÊ BIKE',game:'LÎSTIK',practice:'Rahênana kamerayê',practiceD:'Nîşan bigire û li armancên virtual bixe',multi:'Lîstika komî',multiD:'Bi hevalên xwe re — dê bê',profile:'Profîl û pile',profileD:'Pêşketin û xalên te',settings:'Mîheng',settingsD:'Ziman û vebijêrkên lîstikê',status:'Guhertoya ceribandinê • Lîstika komî neçalak e',back:'Vegere',multiBody:'Lîstika online ya komî hê ne girêdayî ye. Di guhertoyeke paşerojê de tê zêdekirin.',multiTitle:'Lîstika komî — dê bê',profileTitle:'Profîla lîstikvan',profileNote:'Di vê guhertoyê de profîla te li ser vê amûrê tê hilanîn.',language:'Ziman',camera:'Kamera',cameraV:'Dema lîstikê destûrê bixwaze',sound:'Deng',soundV:'Dê bê',rank:'Pile',total:'Xalên rahênanê',cam:'Nîşankerê li ser armancê bigire, paşê FIRE bitikîne.',fire:'FIRE',miss:'Nehat! Nîşankerê bide ser armancê.',hit:'Lêdan! +10 xal.',cameraErr:'Ji bo kamerayê destûr û rûpeleke HTTPS pêwîst e.'}
+};
+let language=localStorage.getItem('klw-app-language')||'ckb',points=Number(localStorage.getItem('klw-points')||0);
+const $=id=>document.getElementById(id);
+function applyLang(code){language=code;localStorage.setItem('klw-app-language',code);const t=T[code]||T['en-US'];document.documentElement.lang=code;document.documentElement.dir=t.dir;
+$('welcome').innerHTML=t.welcome;$('tagline').textContent=t.tagline;$('playNow').innerHTML=t.play;$('gamesTitle').textContent=t.game;
+$('practiceTitle').textContent=t.practice;$('practiceDesc').textContent=t.practiceD;$('multiTitle').textContent=t.multi;$('multiDesc').textContent=t.multiD;$('profileTitle').textContent=t.profile;$('profileDesc').textContent=t.profileD;$('settingsTitle').textContent=t.settings;$('settingsDesc').textContent=t.settingsD;$('statusText').textContent=t.status;
+['backText','backText2','backText3'].forEach(id=>$(id).textContent=t.back);$('settingsHeading').textContent=t.settings;$('languageSetting').textContent=t.language;$('cameraSetting').textContent=t.camera;$('cameraValue').textContent=t.cameraV;$('soundSetting').textContent=t.sound;$('soundValue').textContent=t.soundV;$('profileHeading').textContent=t.profileTitle;$('rankLabel').textContent=t.rank;$('totalScoreLabel').textContent=t.total;$('profileNote').textContent=t.profileNote;$('scoreLabel').textContent='SCORE ';$('camMessage').textContent=t.cam;$('fire').textContent=t.fire;$('savedScore').textContent=points;
+$('lang').value=code;$('lang2').value=code}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function info(title,body){$('infoTitle').textContent=title;$('infoBody').textContent=body;show('info')}
+function startCamera(){if(screen.orientation?.lock)screen.orientation.lock('landscape').catch(()=>{});if(!navigator.mediaDevices?.getUserMedia){info('Camera unavailable',T[language].cameraErr);return}
+navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(stream=>{$('camera').srcObject=stream;$('cameraView').classList.add('active')}).catch(()=>info('Camera unavailable',T[language].cameraErr))}
+$('lang').onchange=e=>applyLang(e.target.value);$('lang2').onchange=e=>applyLang(e.target.value);
+$('playNow').onclick=startCamera;$('practice').onclick=startCamera;
+$('multiplayer').onclick=()=>info(T[language].multiTitle,T[language].multiBody);
+$('profile').onclick=()=>{$('savedScore').textContent=points;show('profilePage')};
+$('settings').onclick=()=>show('settingsPage');
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));
+$('exitGame').onclick=()=>{if(screen.orientation?.unlock)screen.orientation.unlock();const stream=$('camera').srcObject;if(stream)stream.getTracks().forEach(t=>t.stop());$('camera').srcObject=null;$('cameraView').classList.remove('active');show('home')};
+let shield=3;function moveTarget(){$('virtualTarget').style.left=(18+Math.random()*64)+'%';$('virtualTarget').style.top=(25+Math.random()*45)+'%'}
+$('targetSpawn').onclick=()=>{moveTarget();$('camMessage').textContent='Target spawned!'};
+$('fire').onclick=()=>{const a=$('virtualTarget').getBoundingClientRect(),d=Math.hypot(innerWidth/2-(a.left+a.width/2),innerHeight/2-(a.top+a.height/2));if(d<a.width*.55){shield--;if(shield<=0){points+=10;localStorage.setItem('klw-points',points);$('score').textContent=points;shield=3;moveTarget()}$('camMessage').textContent=T[language].hit}else $('camMessage').textContent=T[language].miss};
+applyLang(language);
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
