@@ -111,4 +111,17 @@ $('targetSpawn').onclick=()=>{moveTarget();$('camMessage').textContent='Target s
 $('fire').onclick=()=>{const a=$('virtualTarget').getBoundingClientRect(),d=Math.hypot(innerWidth/2-(a.left+a.width/2),innerHeight/2-(a.top+a.height/2));if(d<a.width*.55){shield--;if(shield<=0){points+=10;localStorage.setItem('klw-points',points);$('score').textContent=points;shield=3;moveTarget()}$('camMessage').textContent=T[language].hit}else $('camMessage').textContent=T[language].miss};
 applyLang(language);
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://othylbpcfoyzvmtgylvw.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_5qqq41y2O9YSRqTtmAKpTw_r4JUVUOu";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Kurdish Laser Tag connected to Supabase!");
+</script>
 </script></body></html>
